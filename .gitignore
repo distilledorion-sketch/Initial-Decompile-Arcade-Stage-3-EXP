@@ -1,0 +1,15 @@
+# game files never belong here
+*.bin
+*.chd
+*.gdi
+*.cue
+*.pic
+*.img
+*.zip
+*.nz
+*.dat
+__pycache__/
+*.pyc
+*.o
+*.exe
+*.png
