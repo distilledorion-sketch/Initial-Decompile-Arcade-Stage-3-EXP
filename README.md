@@ -4,6 +4,8 @@
 
 <p align="center">Initial D Arcade Stage 1, 2 and 3 as a Windows program, and how the games work inside.</p>
 
+<p align="center"><b><a href="https://github.com/distilledorion-sketch/SH-4AGE/releases/latest/download/SH-4AGE.zip">Download for Windows</a></b></p>
+
 ![Stage 3, 21:9](screenshots/stage3_race.jpg)
 
 | Stage 1 | Stage 2 | Stage 3 |
@@ -60,9 +62,10 @@ A `.gdi` with its tracks works too, and the `.pic` can stay inside its `.zip`.
 
 ## Starting
 
-1. Start the program and press Enter.
-2. Choose the folder your games are in. All three are found at once, also in folders inside it. This happens once and takes about a minute.
-3. Left / Right chooses the game, Enter starts it.
+1. Download [SH-4AGE.zip](https://github.com/distilledorion-sketch/SH-4AGE/releases/latest/download/SH-4AGE.zip) and unpack it anywhere.
+2. Start `SH-4AGE.exe` and press Enter. Windows may warn about an unknown program, because it is not signed: "More info", "Run anyway".
+3. Choose the folder your games are in. All three are found at once, also in folders inside it. This happens once and takes about a minute.
+4. Left / Right chooses the game, Enter starts it.
 
 | | Keyboard | Pad |
 | --- | --- | --- |
