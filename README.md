@@ -1,73 +1,101 @@
-# How Initial D Arcade Stage 3 works
+<p align="center"><img src="icon.png" width="160" alt="SH-4AGE"></p>
 
-What the arcade game **Initial D Arcade Stage Ver.3** (Sega, NAOMI 2, GDS-0033) does and why, worked out from its program: one folder per part of the game, with the explanation beside the code,
-in ordinary C++ with named fields and normal numbers.
+<h1 align="center">SH-4AGE</h1>
 
-- **No game files are here:** no program, disc, BIOS, key, picture, model, sound or music. To run the tests you need your own copy of the program.
-- **It cannot be played or built into a game.** It is there to be read and checked.
-- This is an unofficial fan project. It has nothing to do with Sega, Kodansha or Shuichi Shigeno. Initial D and all names belong to their owners.
-- Names are ours unless a page says they are Sega's. `(?)` marks a guess.
+<p align="center">Initial D Arcade Stage 1, 2 and 3 as a Windows program, and how the games work inside.</p>
 
-**The rules of the game are readable and verified:** a race against the computer, the story and its screens, time attack, the Bunta Challenge, two linked cabinets, credits, the card, the cameras,
-and what is shown in a race, around it and while nobody plays. So are the menus and panels as you see them, loading, models and textures, how a car is put together, and the machine around the
-game. 147 tests compare it with the original program. What is not explained creates and deletes objects or never runs ([REST.md](REST.md)).
-It is a description of the game, not a game that can be built and played. **New here? Read [TOUR.md](TOUR.md)**, which walks from the coin to the result. Or start with `update_race()` in [rules/race_flow.cpp](rules/race_flow.cpp)
-for the order of events, or [race/race.cpp](race/race.cpp) for the physics.
+![Stage 3, 21:9](screenshots/stage3_race.jpg)
 
-| Part | What it explains | Original code |
+| Stage 1 | Stage 2 | Stage 3 |
 | --- | --- | --- |
-| [race](race/README.md) | The order of one update, car against car, falling off the road | `0C159920`, `0C157AE0`, `0C157880` |
-| [rules](rules/README.md) | A race from standby to fade-out: phases, time limit, goal, gap, results, records, the race display, headlights | `0C05FDC0`, `0C05C4A0`, `0C0680C0`, `0C0654E0` and others |
-| [story](story/README.md) | Opponents, weather, points, the dialogue language, what comes next. [Every screen before and after a race](story/SCREENS.md), endings, advice for beginners | `0C133CA0`, `0C0F6D40`, `0C08E400` and others |
-| [sequence](sequence/README.md) | How the parts of a play follow each other, all menus and jumps, how a challenger breaks in, [with what every screen starts](sequence/STARTS.md) | see there |
-| [credits](credits/README.md) | Paying, coins, "Continue?", GAME OVER | see there |
-| [bunta](bunta/README.md) | The Bunta Challenge: courses, levels, how strong he gets | see there |
-| [time_attack](time_attack/README.md) | Time attack from course choice to record | see there |
-| [versus](versus/README.md) | Two cabinets: what they send, how their clocks stay together, winner stays, boost vote | see there |
-| [cards](cards/README.md) | What is on a player's card, how it is packed, scrambled, renewed and refused, and what the cabinet remembers | see there |
-| [garage](garage/README.md) | Tuning and dress-up parts after a race | `0C06FA00`, `0C071300` |
-| [records](records/README.md) | The cabinet's rankings, and the passwords for Sega's ranking page | `0C032160`, `0C0DE100` |
-| [controls](controls/README.md) | Force feedback: what the wheel does under your hands | `0C15A5E0` |
-| [sound](sound/README.md) | Engine, turbo, blow-off, misfiring, tyre squeal | `0C0C4360`, `0C142120` |
-| [effects](effects/README.md) | Tyre smoke, spray, dust, skid marks, glare of headlights, how smoke moves and is drawn, reflections on the paint, the sun in the lens, streaks behind tail lamps | `0C060860`, `0C0610C0`, `0C0D36A0`, `0C048A60` |
-| [loading](loading/README.md) | Everything between the last menu and 3-2-1: pictures, order, the grid, number plates, the files of a course | `0C061B00`, `0C042700`, `0C0E49A0` |
-| [models](models/README.md) | Model and texture files field by field, loading them, looking at a point, perspective | `0C1D5960`, `0C1D4C40`, `0C06C9C0` |
-| [panels](panels/README.md) | Every flat page: results, garage, talks, questions, card, rankings, password, lesson; how numbers and text are put together | `0C0ECF60`, `0C116360`, `0C0F69E0`, `0C102F40` |
-| [panels3d](panels3d/README.md) | The menus before a race as you see them: courses, opponents, cars, tuning courses, the name | `0C193740`, `0C194C60`, `0C196CE0`, `0C1B6020` |
-| [display](display/README.md) | The race display, start signal and course map, the cup of water, and the glow around strong drivers | `0C0C96A0`, `0C0C3240`, `0C17D2A0`, `0C17B0A0` |
-| [scenery](scenery/README.md) | Which pieces of a course are shown, day, night and rain, light and fog, trees, spectators, leaves, crows | `0C042700`, `0C1ACC40`, `0C17F7E0` |
-| [leftovers](leftovers/README.md) | The last 191 routines that had no source anywhere, and what they turned out to be | see there |
-| [hardware](hardware/README.md) | The machine around the game: card reader, disc files, sound, link between cabinets, buttons and lamps, tests | `0C0B09C0`, `0C04C980`, `0C04C860` |
-| [LIBRARY.md](LIBRARY.md) | The third of the program that is not Initial D: Sega's, NEC's and other libraries, which is where and what for | |
-| [UNUSED.md](UNUSED.md) | Everything unused on the disc and in the program, in one list | |
-| [files](files/README.md) | File formats and names, with an unpacker for `.nz` files. What lies on the disc unused, and what is missing there | `0C04E480`, `0C04E220` |
-| [startup](startup/README.md) | Switching on, the outermost loop, and the developer menu left in the game | `0C056D80` |
-| [devtools](devtools/README.md) | The developers' own screens: the tool that made the replay cameras, pages of numbers, test screens | see there |
-| [attract](attract/README.md) | What the cabinet shows while nobody plays, the other cabinet's race on the idle one, the first title, and how a game starts | `0C02CA00` |
-| [driving](driving/README.md) | How the player's car steers, drifts and accelerates. Also [techniques, measured](driving/TECHNIQUES.md) | `0C15CEC0` |
-| [rival](rival/README.md) | How computer opponents drive, and what makes them different | `0C15B0A0` |
-| [camera](camera/README.md) | All cameras of a race and of replays, and what a replay records | see there |
-| [cars](cars/README.md) | How a car is [put together from 212 places](cars/ASSEMBLY.md), painted, and drawn from its state: wheels, lamps, light on the road, shadow | see there |
-| [contact](contact/README.md) | Wheels on the road, jumps, walls | `0C158200` |
-| [road](road/README.md) | The course as a mesh, how points are found on it, and an older way that is still there | `0C022CE0`, `0C022D20` |
+| ![Stage 1](screenshots/stage1_film.jpg) | ![Stage 2](screenshots/stage2_film.jpg) | ![Stage 3](screenshots/stage3_film.jpg) |
+| ![Stage 1, race](screenshots/stage1_race.jpg) | ![Stage 2, race](screenshots/stage2_race.jpg) | ![Start screen](screenshots/start_screen.jpg) |
 
-**[ADDRESSES.md](ADDRESSES.md) finds the explanation when all you have is an address** in the program, from a debugger for example. **[CLASSES.md](CLASSES.md) lists the names Sega gave the program's 549 classes**, with their methods and the files here that explain them. **[SEGA_NAMES.md](SEGA_NAMES.md) has the method and file names Sega's programmers left in their messages**, and what follows from them. What only creates and connects things was
-measured instead of written out: **[OBJECTS.md](OBJECTS.md) says what every object starts with, [OPENINGS.md](OPENINGS.md) what each part of the game loads and sets up when it opens** and what it lets go when it closes. **[DISCOVERIES.md](DISCOVERIES.md) collects what the code gives away about the game**, from hidden codes to bugs nobody noticed. [verify](verify/README.md) is how all of this is proven.
+## What it is
 
-## What is not certain
+SH-4AGE runs the three Initial D games of Sega's NAOMI 2 arcade board on a PC. The name is the board's processor, the SH-4, and the engine of the AE86, the 4A-GE.
 
-- About 3,500 instructions of the game were read, but no test has reached them.
-- The notes marked `(?)`. Most need a running cabinet, papers about the hardware, or the people who made the game.
-- Drawing and sound were compared by what is asked of them, not by what is seen or heard.
+- [`program`](program) is the source of the Windows program: window, picture, sound, controls, saving, the second player, and the arcade board behind it.
+- [`stage3`](stage3/README.md) explains what Stage 3 does and why, in readable C++ with a page for each part: physics, rivals, rules, story, cards, cameras, sound, and what lies unused on the disc.
 
-## Running the tests
+## Features
 
-They need Linux (or WSL), python3, g++ and an x86 processor with FMA. `IMAGE` is your own copy of the main program, loaded at `0C020000`:
+**The games**
+- Stage 1, Stage 2 and Stage 3 (export versions), from switching on to game over
+- No BIOS: the program does the board's start-up itself
+- Coins or free play, the Initial D card with your car and progress, one for each game
+- Sega's test menu and the developers' menu that is still in all three games
 
-```
-export IMAGE=/path/to/idas3_main_0C020000.bin PROG=/some/folder JOBS=8
-python3 -B tools/all_tests.py build 9999
-python3 -B tools/all_tests.py run 9999
-```
+**Picture**
+- 480 to 2880 lines
+- 4:3, 16:9, 21:9 or stretched. In the wide ones the numbers, the map and the dial move to the edges, and races, replays and the opening films fill the screen
+- Frame rates from 60 to 1000, the same as the screen, or unlimited. The pictures in between are worked out; the game itself keeps its own speed
+- Field of view from 80 to 140 %, greater view distance
+- Texture upscaling 2x and 4x, texture packs, 16x filtering
+- Resolution that lowers itself when the graphics card cannot keep up
 
-The programs named `*_on_roads.cpp` in `tools` drive whole races in both codes. They also need an unpacked image of your own disc.
+**Two players**
+- Two PCs linked like two cabinets, with the games' own linked play
+- Over the local network, or over Steam with a code or a random opponent
+
+**Controls**
+- Keyboard, pad and steering wheel with force feedback; every key and button can be changed
+- Settings for everything while the game runs (F1)
+
+![The menu, F1](screenshots/menu.jpg)
+
+## What you need
+
+- Windows 10 (1903 or newer) or Windows 11, 64 bit, and a graphics card with Direct3D 11
+- About 700 MB of space for all three games
+- Your own copies of the games:
+
+| Game | Disc | Key chip | Set |
+| --- | --- | --- | --- |
+| Stage 1 | `gds-0025a.chd` | `317-0343-com.pic` | `initdexp` |
+| Stage 2 | `gds-0027.chd` | `317-0357-exp.pic` | `initdv2e` |
+| Stage 3 | `gds-0033.chd` | `317-0384-com.pic` | `initdv3e` |
+
+A `.gdi` with its tracks works too, and the `.pic` can stay inside its `.zip`.
+
+## Starting
+
+1. Start the program and press Enter.
+2. Choose the folder your games are in. All three are found at once, also in folders inside it. This happens once and takes about a minute.
+3. Left / Right chooses the game, Enter starts it.
+
+| | Keyboard | Pad |
+| --- | --- | --- |
+| Steer | Left / Right | left stick |
+| Accelerator, OK | Up | right trigger |
+| Brake, back | Down | left trigger |
+| Shift up / down | X / Z | RB / LB |
+| Change view | C | Y |
+| Start | Enter | Start |
+| Insert coin | 5 | Back |
+| Put your card in | K | D-pad up |
+| Test / service button | F2 / F3 | |
+| Menu | F1 | right stick click |
+| Full screen | F11 | |
+| Leave the game | Esc | |
+
+## Building
+
+Visual Studio with "Desktop development with C++" is all it takes. Run `program\build.bat`; it makes `program\build\IDAS_TEST.exe`, which can be started right there.
+
+## How it works
+
+The games are SH-4 programs. SH-4AGE reads them from your disc and translates them to the PC's processor while they run. The rest of the board, with its graphics chip, sound chip, card reader and wheel board, comes from [Flycast](https://github.com/flyinghead/flycast) 2.7, changed for these three games. Start-up, frame interpolation, wide pictures, the link between two cabinets, saving and the menus are in [`program/front`](program/front).
+
+The games run at 59.79 steps a second, as on the board. Every setting for the picture changes only what is drawn, never how a car drives.
+
+## Not tried yet
+
+- A steering wheel and a pad of real hardware
+- A Steam match between two accounts, and two separate PCs on one network
+
+## Licence
+
+The program is free software under the GNU General Public License, version 2 ([LICENSE](LICENSE)). The libraries in `program/hardware/core/deps` have their own licences beside them.
+
+An unofficial fan project, not connected with SEGA, Kodansha or Shuichi Shigeno. Initial D and the games belong to their owners.

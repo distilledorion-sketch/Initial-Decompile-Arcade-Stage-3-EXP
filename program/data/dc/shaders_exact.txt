@@ -1,0 +1,102 @@
+0 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 POSITION_ONLY=1 LIGHT_ON=0 MODIFIER_VOLUME=1
+0 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=0 MODIFIER_VOLUME=0
+0 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=1 MODIFIER_VOLUME=0
+0 main vs_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 POSITION_ONLY=1 LIGHT_ON=0 MODIFIER_VOLUME=1
+0 main vs_5_0 pp_Gouraud=1 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=1 MODIFIER_VOLUME=0
+1 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 POSITION_ONLY=1 LIGHT_ON=0 MODIFIER_VOLUME=1
+1 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=1 MODIFIER_VOLUME=0
+2 main ps_5_0 pp_Gouraud=
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=2 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=2 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=2 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=0 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=2 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=0 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=1 PASS=0
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=2 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=2 cp_AlphaTest=0 pp_ClipInside=0 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=1 pp_ShadInstr=1 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=2 cp_AlphaTest=0 pp_ClipInside=1 PASS=1
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=0 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=0 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=0 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=0 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=2
+2 main ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=1 pp_IgnoreTexA=1 pp_ShadInstr=3 pp_Offset=1 pp_FogCtrl=0 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=1 PASS=2
+2 modifierVolume ps_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=0 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=0 pp_ClipInside=0 PASS=0
+2 modifierVolume ps_5_0 pp_Gouraud=1 pp_TwoVolumes=0 DIV_POS_Z=0 pp_Texture=1 pp_UseAlpha=0 pp_IgnoreTexA=0 pp_ShadInstr=0 pp_Offset=0 pp_FogCtrl=2 pp_BumpMap=0 FogClamping=0 pp_Palette=0 cp_AlphaTest=1 pp_ClipInside=0 PASS=0
+3 main ps_5_0 MAX_PIXELS_PER_FRAGMENT=64 DITHERING=0
+4 main vs_5_0
+5 main ps_5_0 MV_MODE=0 MAX_PIXELS_PER_FRAGMENT=64 DIV_POS_Z=0
+5 main ps_5_0 MV_MODE=2 MAX_PIXELS_PER_FRAGMENT=64 DIV_POS_Z=0
+5 main ps_5_0 MV_MODE=4 MAX_PIXELS_PER_FRAGMENT=64 DIV_POS_Z=0
+5 main ps_5_0 MV_MODE=6 MAX_PIXELS_PER_FRAGMENT=64 DIV_POS_Z=0
+6 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=0 DIV_POS_Z=0 POSITION_ONLY=1 LIGHT_ON=0 MODIFIER_VOLUME=1
+6 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=0 MODIFIER_VOLUME=0
+6 main vs_5_0 pp_Gouraud=1 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=0 MODIFIER_VOLUME=0
+7 main vs_5_0 pp_Gouraud=0 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=1 MODIFIER_VOLUME=0
+7 main vs_5_0 pp_Gouraud=1 pp_TwoVolumes=1 DIV_POS_Z=0 POSITION_ONLY=0 LIGHT_ON=1 MODIFIER_VOLUME=0

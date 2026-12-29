@@ -1,0 +1,15 @@
+1 ICON "program.ico"
+1 24 "program.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+ BLOCK "StringFileInfo" BEGIN BLOCK "040904b0" BEGIN
+  VALUE "FileDescription", "SH-4AGE"
+  VALUE "ProductName", "SH-4AGE"
+  VALUE "FileVersion", "1.0"
+  VALUE "ProductVersion", "1.0"
+  VALUE "OriginalFilename", "SH-4AGE.exe"
+ END END
+ BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x409, 1200 END
+END
