@@ -16,6 +16,10 @@
 #include "hw/mem/addrspace.h"
 #include <xxhash.h>
 #include <windows.h>
+#ifndef _WIN32
+#include <dlfcn.h>
+#define GetProcAddress(h,n) dlsym(h,n)
+#endif
 #include <unordered_map>
 #include <map>
 #include <algorithm>
@@ -100,18 +104,31 @@ struct Processor:Sh4Dynarec{
 };
 static Processor*mine;
 // The board library's own processor, which translates while the game runs (nothing translated ahead of time is needed). The watched routines work the same
-static void runPiece(void*code){static struct Go{u8*mem;Go(){mem=(u8*)VirtualAlloc(nullptr,4096,MEM_COMMIT|MEM_RESERVE,PAGE_EXECUTE_READWRITE);u8 c[]={0x48,0x89,0xc8,0x49,0xba,0,0,0,0,0,0,0,0,0x41,0xff,0xe2};void*e=idasEnter();memcpy(c+5,&e,8);memcpy(mem,c,sizeof c);}}go;((void(*)(void*))go.mem)(code);} // mov rax,rcx; jmp idasEnter
+static void runPiece(void*code){static struct Go{u8*mem;Go(){mem=(u8*)VirtualAlloc(nullptr,4096,MEM_COMMIT|MEM_RESERVE,PAGE_EXECUTE_READWRITE);
+#ifdef _WIN32
+  u8 c[]={0x48,0x89,0xc8,
+#else
+  u8 c[]={0x48,0x89,0xf8,
+#endif
+  0x49,0xba,0,0,0,0,0,0,0,0,0x41,0xff,0xe2};void*e=idasEnter();memcpy(c+5,&e,8);memcpy(mem,c,sizeof c);}}go;((void(*)(void*))go.mem)(code);} // mov rax,rcx; jmp idasEnter
 static void step(Cpu&c){if(mine)mine->step(c);else runPiece((void*)bm_GetCodeByVAddr(c.pc));}
 }
 void useProcessor(const std::string&kind,const std::string&game,const std::string&folder){
   for(auto&g:run::games)if(game==g.name)run::game=&g;
   if(kind=="jit"){idasHookAt=[](u32 a){return run::hookKind(a)!=0;};idasHookSet=[](u32 a,u32 mode,void(*piece)(void*)){run::board();run::hooks[run::key(a,mode)]={run::hookKind(a),(void(*)(run::Cpu&))piece};};idasHookRun=[](void*c){run::hooked(*(run::Cpu*)c);};return;}
   run::mine=new run::Processor;
-  if(kind!="steps")for(auto n:{std::string("bios"),game})if(auto h=LoadLibraryA((folder+"/"+n+".dll").c_str()))run::mine->libraries.push_back(h);
+  if(kind!="steps")for(auto n:{std::string("bios"),game})
+#ifdef _WIN32
+    if(auto h=LoadLibraryA((folder+"/"+n+".dll").c_str()))
+#else
+    if(auto h=dlopen((folder+"/"+n+".so").c_str(),RTLD_NOW))
+#endif
+      run::mine->libraries.push_back(h);
   sh4Dynarec=run::mine;}
 void machineParts(FILE*f){ // tests: where two runs differ
   auto&c=p_sh4rcb->cntx;fprintf(f,"PARTS registers %016llx %016llx %016llx ram",XXH3_64bits(&c,offsetof(Sh4Context,jdyn)),XXH3_64bits(&c.sr,sizeof c.sr),XXH3_64bits(&c.cycle_counter,4));
   for(u32 i=0;i<RAM_SIZE;i+=RAM_SIZE/16)fprintf(f," %08x",(u32)XXH3_64bits(&mem_b[i],RAM_SIZE/16));fprintf(f," picture %016llx sound %016llx\n",XXH3_64bits(&vram[0],VRAM_SIZE),XXH3_64bits(&aica::aica_ram[0],ARAM_SIZE));}
+void machineDump(const char*file){if(FILE*o=fopen(file,"wb")){{char c[1024]{};memcpy(c,&p_sh4rcb->cntx,std::min(sizeof c,sizeof p_sh4rcb->cntx));fwrite(c,1,1024,o);}fwrite(&mem_b[0],1,RAM_SIZE,o);fclose(o);}} // tests: IDAS_DUMP=step:file
 void idasFillStart(u8*rom){run::own::fill(rom);}
 unsigned long long machineState(){
   XXH3_state_t*s=XXH3_createState();XXH3_64bits_reset(s);auto&c=p_sh4rcb->cntx;XXH3_64bits_update(s,&c,offsetof(Sh4Context,jdyn));XXH3_64bits_update(s,&c.sr,sizeof c.sr);XXH3_64bits_update(s,&c.cycle_counter,4);

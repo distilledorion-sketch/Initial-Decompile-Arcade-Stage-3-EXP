@@ -115,6 +115,9 @@ constexpr u32 STACK_ALIGN = 0x28;	// 32-byte shadow space + 8 byte alignment
 constexpr u32 STACK_ALIGN = 8;
 #endif
 
+#ifndef _WIN32
+#include <windows.h>
+#endif
 // IDAS_PC: routines of the game that the front end watches (front/view.h). The piece at such an address calls the front end, which runs the piece itself, or something else instead
 bool (*idasHookAt)(u32 vaddr);
 void (*idasHookSet)(u32 vaddr, u32 mode, void (*piece)(void *));
@@ -728,11 +731,13 @@ public:
 		unwinder.allocStack(getSize(), STACK_ALIGN);
 		unwinder.endProlog(getSize());
 		// IDAS_PC: the Windows calling convention wants xmm6-xmm15 back unchanged
+#ifdef _WIN32
 		static __declspec(align(16)) u8 savedXmm[10][16];
 		for (int i = 0; i < 10; i++) {
 			mov(rax, (uintptr_t)savedXmm[i]);
 			movaps(ptr[rax], Xbyak::Xmm(6 + i));
 		}
+#endif
 
 		mov(qword[rip + &jmp_rsp], rsp);
 
@@ -765,10 +770,12 @@ public:
 
 	//end_run_loop:
 		L(end_run_loop);
+#ifdef _WIN32
 		for (int i = 0; i < 10; i++) {
 			mov(rax, (uintptr_t)savedXmm[i]);
 			movaps(Xbyak::Xmm(6 + i), ptr[rax]);
 		}
+#endif
 		add(rsp, STACK_ALIGN);
 		pop(r15);
 		pop(r14);

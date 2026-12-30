@@ -1,6 +1,13 @@
 #include "setup.h"
+#ifdef _WIN32
 #include <windows.h>
 #include <shobjidl.h>
+#else
+#include "win.h"
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <mutex>
+#endif
 #include <atomic>
 #include <thread>
 #include <memory>
@@ -24,9 +31,15 @@ u32 crc32(u32 c,const u8*p,size_t n){static const auto t=[]{std::array<std::arra
   c=~c;for(;n>=8;n-=8,p+=8){u32 a,b;memcpy(&a,p,4);memcpy(&b,p+4,4);a^=c;c=t[7][a&255]^t[6][a>>8&255]^t[5][a>>16&255]^t[4][a>>24]^t[3][b&255]^t[2][b>>8&255]^t[1][b>>16&255]^t[0][b>>24];}while(n--)c=c>>8^t[0][(c^*p++)&255];return~c;}
 u64 big(const u8*p,int n){u64 v=0;while(n--)v=v<<8|*p++;return v;}
 u32 little(const u8*p){return p[0]|p[1]<<8|p[2]<<16|(u32)p[3]<<24;}
+#ifndef _WIN32
+struct File{int h=-1;u64 size=0;explicit File(const fs::path&p){h=::open(p.c_str(),O_RDONLY|O_CLOEXEC);struct stat s;if(h>=0&&!fstat(h,&s)&&S_ISREG(s.st_mode))size=s.st_size;}
+  ~File(){if(h>=0)close(h);}File(const File&)=delete;bool ok()const{return h>=0;}
+  bool at(u64 pos,void*to,size_t n)const{if(pos>size||n>size-pos)return false;auto*p=(u8*)to;while(n){auto k=pread(h,p,std::min<size_t>(n,1<<24),pos);if(k<=0)return false;p+=k;pos+=k;n-=k;}return true;}
+#else
 struct File{HANDLE h=INVALID_HANDLE_VALUE;u64 size=0;explicit File(const fs::path&p){h=CreateFileW(p.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);LARGE_INTEGER s{};if(h!=INVALID_HANDLE_VALUE&&GetFileSizeEx(h,&s))size=s.QuadPart;}
   ~File(){if(h!=INVALID_HANDLE_VALUE)CloseHandle(h);}File(const File&)=delete;bool ok()const{return h!=INVALID_HANDLE_VALUE;}
   bool at(u64 pos,void*to,size_t n)const{if(pos>size||n>size-pos)return false;auto*p=(u8*)to;while(n){OVERLAPPED o{};o.Offset=(DWORD)pos;o.OffsetHigh=(DWORD)(pos>>32);DWORD k=0;if(!ReadFile(h,p,(DWORD)std::min<size_t>(n,1<<24),&k,&o)||!k)return false;p+=k;pos+=k;n-=k;}return true;}
+#endif
   Bytes part(u64 pos,size_t n)const{if(pos>size||n>size-pos)throw Trouble{"the file ends too early"};Bytes b(n);if(n&&!at(pos,b.data(),n))throw Trouble{"the file cannot be read"};return b;}};
 // A disc, in sectors of 2048 bytes. The part with the game starts at sector 45000.
 struct Disc{virtual~Disc(){}virtual Bytes read(u32 sector,u32 count,const std::function<void(u32)>&step)=0;Bytes one(u32 s){return read(s,1,nullptr);}};
@@ -86,10 +99,25 @@ void fromZip(const fs::path&p,std::vector<Chip>&out){
     auto h=f.part(pos,30);auto c=f.part((u64)pos+30+(h[26]|h[27]<<8)+(h[28]|h[29]<<8),packed);Bytes o(full);if(how==0&&packed==full)o=c;else if(how!=8||stbi_zlib_decode_noheader_buffer((char*)o.data(),(int)full,(char*)c.data(),(int)packed)!=(int)full)continue;
     size_t s=name.find_last_of("/\\");if(s!=name.npos)name=name.substr(s+1);out.push_back({name.substr(0,name.size()-4),o});}}
 bool find(const Bytes&dir,const std::string&name,u32&at,u32&size){for(size_t p=0;p+33<dir.size()&&dir[p];p+=dir[p]){size_t n=dir[p+32];if(p+33+n>dir.size())break;std::string s((char*)&dir[p+33],n);if(s.substr(0,s.find(';'))==name.substr(0,name.find(';'))){at=little(&dir[p+2]);size=little(&dir[p+10]);return true;}}return false;}
-void write(const fs::path&to,const Bytes&b){fs::path t=to;t+=".new";HANDLE h=CreateFileW(t.c_str(),GENERIC_WRITE,0,nullptr,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);if(h==INVALID_HANDLE_VALUE)throw Trouble{"nothing can be written to "+text(to.parent_path())};bool ok=true;for(size_t i=0;ok&&i<b.size();){DWORD k=0;ok=WriteFile(h,&b[i],(DWORD)std::min<size_t>(b.size()-i,1<<24),&k,nullptr)&&k;i+=k;}CloseHandle(h);
+void write(const fs::path&to,const Bytes&b){fs::path t=to;t+=".new";
+#ifndef _WIN32
+  int h=::open(t.c_str(),O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC,0644);if(h<0)throw Trouble{"nothing can be written to "+text(to.parent_path())};bool ok=true;for(size_t i=0;ok&&i<b.size();){auto k=::write(h,&b[i],std::min<size_t>(b.size()-i,1<<24));ok=k>0;i+=ok?k:0;}ok=ok&&!fsync(h);close(h);
+  if(!ok||rename(t.c_str(),to.c_str())){unlink(t.c_str());throw Trouble{"the disk is full, or nothing can be written to "+text(to.parent_path())};}}
+#else
+  HANDLE h=CreateFileW(t.c_str(),GENERIC_WRITE,0,nullptr,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);if(h==INVALID_HANDLE_VALUE)throw Trouble{"nothing can be written to "+text(to.parent_path())};bool ok=true;for(size_t i=0;ok&&i<b.size();){DWORD k=0;ok=WriteFile(h,&b[i],(DWORD)std::min<size_t>(b.size()-i,1<<24),&k,nullptr)&&k;i+=k;}CloseHandle(h);
   if(!ok||!MoveFileExW(t.c_str(),to.c_str(),MOVEFILE_REPLACE_EXISTING)){DeleteFileW(t.c_str());throw Trouble{"the disk is full, or nothing can be written to "+text(to.parent_path())};}}
+#endif
 // The start screen's title pictures are taken from the player's own game: it runs unseen until its title stands there
 bool picture(const Game&g,int stage,const fs::path&data){
+#ifndef _WIN32
+  const fs::path work=data/"work";std::error_code e;fs::remove_all(work,e);fs::create_directories(work,e);const auto n=std::to_string(g.look);
+  idasRun({idasMe(),std::to_string(stage),"--test",work.string(),"--save",(work/"save").string(),"--frames",std::to_string(g.look+1),"--every",n,"--set","internal_resolution=960x720"},true,300,[]{return(bool)stopping;});
+  char name[40];snprintf(name,40,"%06u.bmp",g.look);bool ok=false;
+  if(HBITMAP b=LoadImageA(nullptr,(work/name).c_str(),0,0,0,0)){const double k=960/240.;const int w=980,h=460,row=w*3+3&~3;BITMAPINFO bi{{40,w,-h,1,32,BI_RGB,0,0,0,0,0}};void*px;HDC a=CreateCompatibleDC(nullptr),d=CreateCompatibleDC(nullptr);HBITMAP o=CreateDIBSection(nullptr,&bi,0,&px,nullptr,0);SelectObject(a,b);SelectObject(d,o);
+    StretchBlt(d,0,0,w,h,a,(int)(24*k),(int)(40*k),(int)(196*k),(int)(92*k),SRCCOPY);BITMAPFILEHEADER fh{0x4d42,(DWORD)(54+row*h),0,0,54};bi={{40,w,h,1,24,BI_RGB,(DWORD)(row*h),0,0,0,0}};Bytes out(54+row*h);memcpy(&out[0],&fh,14);memcpy(&out[14],&bi,40);bool seen=false;
+    for(int y=0;y<h;y++)for(int x=0;x<w;x++)for(int c=0;c<3;c++){u8 v=u8(((u32*)px)[(size_t)y*w+x]>>8*c);seen|=v>60;out[54+(size_t)(h-1-y)*row+x*3+c]=v;}DeleteDC(a);DeleteDC(d);DeleteObject(o);DeleteObject(b);if(seen)try{write(data/g.name/"logo.bmp",out);ok=true;}catch(...){}}
+  fs::remove_all(work,e);return ok;}
+#else
   wchar_t me[MAX_PATH*4];GetModuleFileNameW(nullptr,me,MAX_PATH*4);const fs::path work=data/"work";std::error_code e;fs::remove_all(work,e);fs::create_directories(work,e);
   std::wstring c=L"\""+std::wstring(me)+L"\" "+std::to_wstring(stage)+L" --test \""+work.wstring()+L"\" --save \""+(work/"save").wstring()+L"\" --frames "+std::to_wstring(g.look+1)+L" --every "+std::to_wstring(g.look)+L" --set internal_resolution=1920x1440";
   STARTUPINFOW s{sizeof s};PROCESS_INFORMATION p{};if(!CreateProcessW(nullptr,c.data(),nullptr,nullptr,FALSE,BELOW_NORMAL_PRIORITY_CLASS,nullptr,nullptr,&s,&p))return false;
@@ -101,6 +129,7 @@ bool picture(const Game&g,int stage,const fs::path&data){
     Bytes out(54+row*h);memcpy(&out[0],&fh,14);memcpy(&out[14],&bi,40);memcpy(&out[54],px,row*h);SelectObject(a,x);SelectObject(d,y);DeleteDC(a);DeleteDC(d);DeleteObject(o);DeleteObject(b);
     bool seen=false;for(size_t q=54;q<out.size();q++)seen|=out[q]>60;if(seen)try{write(data/g.name/"logo.bmp",out);ok=true;}catch(...){}}
   fs::remove_all(work,e);return ok;}
+#endif
 void one(const Game&g,int stage,const std::vector<fs::path>&discs,const std::vector<Chip>&chips,const fs::path&data,int step){
   const std::string t=std::string("Initial D Arcade ")+g.title+": ";tell(t+"looking for the disc ...",step*33);
   const Chip*chip=nullptr;for(auto&c:chips)if(c.name==g.chip)chip=&c;const bool has=std::any_of(discs.begin(),discs.end(),[&](auto&d){return low(text(d.stem()))==g.disc;});if(!chip&&!has)throw Trouble{std::string("not in this folder (needs ")+g.disc+".chd and "+g.chip+".pic)"};
@@ -133,9 +162,17 @@ std::vector<std::string>prepare(const std::string&folder,const std::string&dataD
   if(!good&&discs.empty()&&chips.empty())said={"There are no disc files (.chd or .gdi) in this folder."};return said;}
 void begin(void*window,const std::string&data,int){
   {std::lock_guard<std::mutex>l(lock);if(state.running)return;state={};state.running=state.fresh=true;state.lines={"Choose the folder with your own game files."};}
+#ifndef _WIN32
+  std::thread([=]{std::string folder=idasDropped();if(const char*t=getenv("IDAS_FOLDER"))folder=t;std::vector<std::string>said; // the desktop's own window for choosing a folder, or a folder dragged onto the game's window
+    if(folder.empty()){const char*with[]={"zenity --file-selection --directory --title='The folder with your own game discs and key chip files' 2>/dev/null","kdialog --title 'The folder with your own game discs and key chip files' --getexistingdirectory \"$HOME\" 2>/dev/null"};bool any=false;const char*k=getenv("XDG_CURRENT_DESKTOP");const int first=k&&strstr(k,"KDE")?1:0;
+      for(int i=0;i<2&&!any;i++){const char*c=with[first^i];if(system((std::string("command -v ")+std::string(c,strchr(c,' '))+" >/dev/null 2>&1").c_str()))continue;any=true;if(FILE*p=popen(c,"r")){char b[4096]{};if(fgets(b,sizeof b,p))folder=b;pclose(p);while(!folder.empty()&&folder.back()=='\n')folder.pop_back();}}
+      if(!any)said={"Drag the folder with your game files onto this window."};}
+    if(!folder.empty())said=prepare(folder,data,true);std::lock_guard<std::mutex>l(lock);state={};state.lines=said;state.fresh=true;}).detach();}
+#else
   std::thread([=]{CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);std::string folder;IFileOpenDialog*d=nullptr;
     if(const char*t=getenv("IDAS_FOLDER"))folder=t;else if(SUCCEEDED(CoCreateInstance(CLSID_FileOpenDialog,nullptr,CLSCTX_ALL,IID_PPV_ARGS(&d)))){DWORD o;d->GetOptions(&o);d->SetOptions(o|FOS_PICKFOLDERS|FOS_FORCEFILESYSTEM|FOS_NOCHANGEDIR);d->SetTitle(L"The folder with your own game discs (.chd) and key chip files (.pic or .zip)");IShellItem*i=nullptr;
       if(SUCCEEDED(d->Show((HWND)window))&&SUCCEEDED(d->GetResult(&i))){PWSTR w=nullptr;if(SUCCEEDED(i->GetDisplayName(SIGDN_FILESYSPATH,&w))){folder=text(fs::path(w));CoTaskMemFree(w);}i->Release();}d->Release();}
     CoUninitialize();std::vector<std::string>said;if(!folder.empty())said=prepare(folder,data,true);std::lock_guard<std::mutex>l(lock);state={};state.lines=said;state.fresh=true;}).detach();}
+#endif
 void stop(){stopping=true;for(int i=0;i<300;i++){{std::lock_guard<std::mutex>l(lock);if(!state.running)return;}Sleep(20);}}
 }

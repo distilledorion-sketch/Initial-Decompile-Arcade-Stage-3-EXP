@@ -2,6 +2,10 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <iphlpapi.h>
+#ifndef _WIN32
+#include <ifaddrs.h>
+#include <net/if.h>
+#endif
 #include <map>
 #include <random>
 #include <algorithm>
@@ -18,7 +22,12 @@ struct Socket{SOCKET s;Socket(int port){WSADATA d;WSAStartup(MAKEWORD(2,2),&d);s
   bool receive(Card&c,sockaddr_in&from){int l=sizeof from;Card x;for(int i=0;i<50;i++){l=sizeof from;int n=recvfrom(s,(char*)&x,sizeof x,0,(sockaddr*)&from,&l);if(n<0&&WSAGetLastError()!=WSAEMSGSIZE)return false;if(n==sizeof x&&x.magic==Card().magic&&x.version==Card().version){c=x;return true;}}return false;}};
 sockaddr_in at(uint32_t ip){sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(kLinkPort);a.sin_addr.s_addr=ip;return a;}
 // Windows sends a call to everybody through one network card only, so every card gets its own
-void everybody(Socket&s,const Card&c){s.send(c,at(INADDR_BROADCAST));ULONG n=0;GetIpAddrTable(nullptr,&n,FALSE);std::vector<char>b(n+64);auto*t=(MIB_IPADDRTABLE*)b.data();n+=64;if(!GetIpAddrTable(t,&n,FALSE))for(DWORD i=0;i<t->dwNumEntries;i++)if(t->table[i].dwAddr)s.send(c,at(t->table[i].dwAddr|~t->table[i].dwMask));}
+void everybody(Socket&s,const Card&c){s.send(c,at(INADDR_BROADCAST));
+#ifndef _WIN32
+  ifaddrs*a=nullptr;if(!getifaddrs(&a)){for(auto*i=a;i;i=i->ifa_next)if(i->ifa_addr&&i->ifa_netmask&&i->ifa_addr->sa_family==AF_INET)s.send(c,at(((sockaddr_in*)i->ifa_addr)->sin_addr.s_addr|~((sockaddr_in*)i->ifa_netmask)->sin_addr.s_addr));freeifaddrs(a);}}
+#else
+  ULONG n=0;GetIpAddrTable(nullptr,&n,FALSE);std::vector<char>b(n+64);auto*t=(MIB_IPADDRTABLE*)b.data();n+=64;if(!GetIpAddrTable(t,&n,FALSE))for(DWORD i=0;i<t->dwNumEntries;i++)if(t->table[i].dwAddr)s.send(c,at(t->table[i].dwAddr|~t->table[i].dwMask));}
+#endif
 std::string text(const sockaddr_in&a){char t[32]{};inet_ntop(AF_INET,&a.sin_addr,t,32);return t;}
 std::string hex(uint64_t x){char t[20];snprintf(t,20,"%llx",(unsigned long long)x);return t;}
 bool nap(int ms){for(;ms>0&&!stopping;ms-=20)Sleep(20);return!stopping;}

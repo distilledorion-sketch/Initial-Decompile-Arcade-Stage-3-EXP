@@ -85,7 +85,7 @@ struct Link:IdasCable{
     Bytes keep;if(base){keep=*base;base=&keep;}uint8_t*p=b+sizeof h,*e=b+n;for(int i=0;i<h.count&&p+2<=e;i++){int l=p[0]|p[1]<<8;p+=2;if(l>e-p)return;uint32_t q=h.seq-i;auto&x=in[q%kKeep];if(q&&q>x.seq&&q+kKeep>newest){Bytes m;if(!unpack(p,l,base,h.size,m))return;x.m=std::move(m);x.seq=q;}p+=l;}
     newest=std::max(newest,h.seq);news.notify_all();}
   void run(){uint8_t b[4096];SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_ABOVE_NORMAL);while(!stop){int got=0;{std::lock_guard l(lock);for(int n;got<64&&(n=wire->receive(b,sizeof b));got++)arrived(b,n);if(now()-lastSend>(on&&!seq?.01:.1))emit(kData);}
-      if(udp){fd_set f;FD_ZERO(&f);FD_SET(udp->s,&f);timeval t{0,20000};select(0,&f,nullptr,nullptr,&t);}else if(!got)Sleep(1);}}
+      if(udp){fd_set f;FD_ZERO(&f);FD_SET(udp->s,&f);timeval t{0,20000};select((int)udp->s+1,&f,nullptr,nullptr,&t);}else if(!got)Sleep(1);}}
   void begin(){lockstep=getenv("IDAS_LOCKSTEP");epoch=uint32_t(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count());worker=std::thread([this]{run();});}
   ~Link(){stop=true;if(worker.joinable())worker.join();}
   // ---- what the board does
@@ -108,7 +108,7 @@ struct Link:IdasCable{
     if(seq>=2&&mine[(seq-1)%kKeep].size()==size)memcpy(own,mine[(seq-1)%kKeep].data(),size);
     return true;}
 };
-Link*link;
+Link*theLink;
 }
 std::string linkStart(const std::string&how){
   std::vector<std::string>w;for(size_t a=0;;){size_t b=how.find(':',a);w.push_back(how.substr(a,b-a));if(b==std::string::npos)break;a=b+1;}
@@ -123,6 +123,6 @@ std::string linkStart(const std::string&how){
     l->node=atoi(w[1].c_str());l->session=strtoull(w[3].c_str(),nullptr,16);std::string e=steam::start();if(!e.empty())return e;l->wire=steam::wire(strtoull(w[2].c_str(),nullptr,10));
   }else return"The link was not understood: "+how;
   if(const char*t=getenv("IDAS_LINE")){auto b=std::make_unique<BadWire>();sscanf(t,"%d,%d,%d",&b->ms,&b->more,&b->lose);b->w=std::move(l->wire);l->wire=std::move(b);}
-  link=l.release();link->begin();idasCable=link;return"";}
-LinkState linkState(){if(!link)return{};std::lock_guard l(link->lock);return{link->on,link->alive(),link->left,(int)link->ping,link->playing?int(link->newest+1-link->play):0,link->lost,link->late,link->sent,link->bytes,link->heard?now()-link->lastHeard:-1};}
-void linkStop(bool bye){if(!link)return;idasCable=nullptr;if(bye){{std::lock_guard l(link->lock);for(int i=0;i<4;i++)link->emit(kBye);}if(!link->udp)Sleep(300);}link->stop=true;if(link->worker.joinable())link->worker.join();std::lock_guard l(link->lock);if(link->udp)closesocket(std::exchange(link->udp->s,INVALID_SOCKET));} // the object stays: the board may still hold it
+  theLink=l.release();theLink->begin();idasCable=theLink;return"";}
+LinkState linkState(){if(!theLink)return{};std::lock_guard l(theLink->lock);return{theLink->on,theLink->alive(),theLink->left,(int)theLink->ping,theLink->playing?int(theLink->newest+1-theLink->play):0,theLink->lost,theLink->late,theLink->sent,theLink->bytes,theLink->heard?now()-theLink->lastHeard:-1};}
+void linkStop(bool bye){if(!theLink)return;idasCable=nullptr;if(bye){{std::lock_guard l(theLink->lock);for(int i=0;i<4;i++)theLink->emit(kBye);}if(!theLink->udp)Sleep(300);}theLink->stop=true;if(theLink->worker.joinable())theLink->worker.join();std::lock_guard l(theLink->lock);if(theLink->udp)closesocket(std::exchange(theLink->udp->s,INVALID_SOCKET));} // the object stays: the board may still hold it

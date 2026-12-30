@@ -24,7 +24,7 @@ public:
       if(!logo[i]){HBRUSH e=CreateSolidBrush(RGB(26,26,28));RECT u{c.left,c.top,c.right,c.top+lh};FillRect(h,&u,e);DeleteObject(e);line(h,u,there[i]?"Initial D Arcade Stage":"Add your disc",w/14,i==at?RGB(230,230,230):RGB(110,110,110),DT_CENTER,600);}
       line(h,{c.left,c.top+lh,c.right,c.bottom},"Stage "+std::to_string(i+1),w/11,i==at?RGB(255,255,255):RGB(110,110,110),DT_CENTER,600);
       if(i==at){HBRUSH e=CreateSolidBrush(RGB(255,170,40));RECT u{c.left+w/4,c.bottom,c.right-w/4,c.bottom+std::max(3,w/120)};FillRect(h,&u,e);DeleteObject(e);}}
-    DeleteDC(m);const int s=std::max(12L,r.bottom/32);int y=r.bottom*74/100;const bool gone=!there[at];
+    DeleteDC(m);const int s=std::max(12,int(r.bottom/32));int y=r.bottom*74/100;const bool gone=!there[at];
     if(news.lines.empty())line(h,{0,y,r.right,y+s*2},gone?"This stage needs your own game disc. Press Enter and choose the folder it is in.":std::string("<  ")+modes[mode]+"  >",s,mode&&!gone?RGB(255,200,110):RGB(200,200,200),DT_CENTER);
     else{y-=s/2;for(auto&l:news.lines){line(h,{r.right/20,y,r.right*19/20,y+s*3/2},l,(int)news.lines.size()>1?s*4/5:s,RGB(255,200,110),DT_CENTER);y+=s*3/2;}
       if(news.percent>=0){HBRUSH a=CreateSolidBrush(RGB(60,60,60)),b=CreateSolidBrush(RGB(255,170,40));RECT u{r.right/4,y+s/2,r.right*3/4,y+s*3/4};FillRect(h,&u,a);u.right=u.left+(u.right-u.left)*std::min(news.percent,100)/100;FillRect(h,&u,b);DeleteObject(a);DeleteObject(b);}}

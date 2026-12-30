@@ -57,4 +57,4 @@ namespace net::modbba { bool start(){return false;} void stop(){} void writeMode
 class Serializer; class Deserializer;
 namespace achievements { void serialize(Serializer&){} void deserialize(Deserializer&){} }
 bool is_local_address(u32 a){ const u8* p=(const u8*)&a; return p[0]==127||p[0]==10||(p[0]==192&&p[1]==168)||(p[0]==172&&(p[1]&0xf0)==16)||(p[0]==169&&p[1]==254); }
-extern "C" char* retro_strdup__(const char* s){ return _strdup(s); }
+extern "C" char* retro_strdup__(const char* s){ return strdup(s); }

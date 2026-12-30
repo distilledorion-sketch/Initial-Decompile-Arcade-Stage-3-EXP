@@ -1,6 +1,9 @@
 #pragma once
 // The F1 menu: a bar at the top with panels that drop down (Dear ImGui). It only changes `conf` and notes down what is to be done; main.cpp does it after the picture is drawn (`changed`, `order`).
 #include <functional>
+#ifdef _WIN32
+#include <io.h>
+#endif
 #include <algorithm>
 #include "settings.h"
 #include "lobby.h"
@@ -83,7 +86,7 @@ class Menu{
     if(head("Enhancements")){
       static const char*const names[]={"Slow PC","Cabinet","Default","Finest Picture"};ImGui::TextUnformatted("Presets");ImGui::SetNextItemWidth(u*15);ImGui::Combo("##p",&preset,names,4);
       if(ImGui::Button("Apply Preset")){static const int v[4][6]={{720,0,1,0,0,60},{480,2,1,0,0,60},{0,2,1,0,0,0},{2880,2,16,0,0,0}};int i=0;for(auto k:{"resolution","transparency","filtering","sharp","shape","rate"})conf.put(k,v[preset][i++]);if(preset<2){conf.put("smooth",1);conf.put("upscale",1);conf.put("packs",0);conf.put("view",0);conf.put("fov",100);}conf.save();did("resolution");}tip("Changes the picture settings only.");ImGui::Separator();
-      if(ImGui::BeginMenu("Gameplay")){check("Free Play","freeplay","Starts without coins. Works after a restart.");check("Skip the Start-Up","skip","Hurries through the board's own start, about 25 seconds.");ImGui::EndMenu();}
+      if(ImGui::BeginMenu("Gameplay")){check("Start-Up Animation","intro","Shows the SH-4AGE logo before a stage begins. Any key or button skips it.");check("Free Play","freeplay","Starts without coins. Works after a restart.");check("Skip the Start-Up","skip","Hurries through the board's own start, about 25 seconds.");ImGui::EndMenu();}
       if(ImGui::BeginMenu("Graphics")){combo("Picture Shape","shape",{{0,"4:3 (cabinet)"},{1,"16:9, sees more"},{3,"21:9, sees most"},{2,"Stretched"}},"The wide ones are not Sega's picture: things can appear or vanish at the edges.");slide("Field of View","fov",80,140,"%d %%","How much the race camera sees. 100 % is Sega's picture, more shows more and feels faster.");combo("View Distance","view",{{0,"Cabinet"},{1,"Far"},{2,"Farther"},{3,"Whole course"}},"Draws more of the course ahead and behind. You will rarely see a change: Sega already draws nearly all that hills and trees do not hide. Trees follow from the next race on.");combo("Texture Sharpness","filtering",{{1,"Cabinet"},{2,"2x"},{4,"4x"},{8,"8x"},{16,"16x"}},"Makes the road sharper in the distance.");combo("Texture Upscaling","upscale",{{1,"Off"},{2,"2x"},{4,"4x"}},"Smooths blocky textures (xBRZ). Good for signs and writing, trees can look painted.");ImGui::Separator();check("Use Texture Packs","packs","Pictures from the folder textures/Stage 1, 2 or 3 replace the game's own.");check("Save the Game's Textures","savetex","Writes every texture that is shown to textures/saved, to make a pack from. The game can stutter meanwhile. Off again at the next start.");ImGui::EndMenu();}
       ImGui::EndMenu();}
     if(head("Multiplayer")){multiplayer();ImGui::EndMenu();}
@@ -128,10 +131,16 @@ public:
   void draw(HWND,ID3D11Device*dev,ID3D11DeviceContext*ctx,int W,int H){
     prepare(dev,ctx);
     auto&io=ImGui::GetIO();
-    if(H!=height){height=H;float s=std::clamp(H/34.f,12.f,60.f);u=s;static bool font=false;char f[MAX_PATH];GetWindowsDirectoryA(f,MAX_PATH);if(!font&&!io.Fonts->AddFontFromFileTTF((std::string(f)+"/Fonts/consola.ttf").c_str()))io.Fonts->AddFontDefault();font=true;
+    if(H!=height){height=H;float s=std::clamp(H/34.f,12.f,60.f);u=s;static bool font=false;
+#ifdef _WIN32
+      char w[MAX_PATH];GetWindowsDirectoryA(w,MAX_PATH);const std::string f=std::string(w)+"/Fonts/consola.ttf";
+#else
+      const std::string f=idasFont;
+#endif
+      if(!font&&(access(f.c_str(),4)||!io.Fonts->AddFontFromFileTTF(f.c_str())))io.Fonts->AddFontDefault();font=true;
       auto&y=ImGui::GetStyle();y=ImGuiStyle();ImGui::StyleColorsDark();y.ScaleAllSizes(s/14);y.FontSizeBase=s;y.WindowRounding=y.PopupRounding=y.FrameRounding=0;y.FramePadding={s*.4f,s*.3f};y.ItemSpacing={s*.5f,s*.45f};y.WindowPadding={s*.5f,s*.5f};y.HoverDelayShort=0;
       auto c=y.Colors;c[ImGuiCol_MenuBarBg]={.1f,.1f,.1f,1};c[ImGuiCol_PopupBg]=c[ImGuiCol_WindowBg]={.06f,.065f,.075f,.97f};c[ImGuiCol_FrameBg]={.14f,.23f,.36f,1};c[ImGuiCol_Button]={.17f,.3f,.46f,1};c[ImGuiCol_Header]={.2f,.38f,.6f,1};c[ImGuiCol_HeaderHovered]=c[ImGuiCol_HeaderActive]={.23f,.48f,.8f,1};c[ImGuiCol_Border]={.35f,.37f,.42f,.8f};}
-    ImGui_ImplDX11_NewFrame();{static ULONGLONG was=GetTickCount64();auto t=GetTickCount64();io.DeltaTime=std::max(1ull,t-was)/1000.f;was=t;}io.DisplaySize={(float)W,(float)H};ImGui::NewFrame();bar();if(buttons)buttonWindow();if(desk)deskWindow();if(opened)opened--;if(unfolding)unfolding--;else if(!early.empty()){io.AddKeyEvent(early[0].first,early[0].second);unfolding=early[0].second?1:3;early.erase(early.begin());}ImGui::Render();ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());}
+    ImGui_ImplDX11_NewFrame();{static ULONGLONG was=GetTickCount64();auto t=GetTickCount64();io.DeltaTime=std::max<ULONGLONG>(1,t-was)/1000.f;was=t;}io.DisplaySize={(float)W,(float)H};ImGui::NewFrame();bar();if(buttons)buttonWindow();if(desk)deskWindow();if(opened)opened--;if(unfolding)unfolding--;else if(!early.empty()){io.AddKeyEvent(early[0].first,early[0].second);unfolding=early[0].second?1:3;early.erase(early.begin());}ImGui::Render();ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());}
   // What was clicked: true: a setting has changed, false: something is to be done
   std::vector<std::pair<bool,std::string>>take(){auto t=std::move(todo);todo.clear();return t;}
 };

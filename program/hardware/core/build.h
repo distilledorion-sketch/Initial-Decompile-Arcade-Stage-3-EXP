@@ -100,9 +100,9 @@
 #if defined(WINAPI_FAMILY) && (WINAPI_FAMILY == WINAPI_FAMILY_APP)
 #define TARGET_UWP 1
 #endif
-#ifdef HAVE_D3D11
-#define USE_DX11
 #endif
+#ifdef HAVE_D3D11	// IDAS_PC: on Linux through DXVK
+#define USE_DX11
 #endif
 
 #if !defined(LIBRETRO)

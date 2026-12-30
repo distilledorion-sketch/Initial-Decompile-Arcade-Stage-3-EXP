@@ -802,6 +802,56 @@ void CachedDX11Shaders::loadVariants(const char *file, std::vector<std::string> 
 		if (enabled && !lookupShader(job->hash, have))
 			jobs.push_back(std::move(job));
 	}
+#ifdef _WIN32
+	static const bool handOver = getenv("IDAS_MADE") != nullptr;	// tests
+#else
+	const bool handOver = true;
+#endif
+	if (handOver)	// DXVK makes them ready for the card in the background as soon as it knows them, and it knows them again later
+	{
+		static std::vector<ComPtr<ID3D11PixelShader>> pixel;	// held for as long as the program runs
+		static std::vector<ComPtr<ID3D11VertexShader>> vertex;
+		pixel.clear();
+		vertex.clear();
+		ID3D11Device *device = DX11Context::Instance()->getDevice();
+		for (const auto& v : variants)
+		{
+			std::istringstream s(v.first);
+			size_t at;
+			std::string function, profile, word;
+			s >> at >> function >> profile;
+			std::vector<std::string> words;
+			while (s >> word)
+				if (const size_t e = word.find('='); e != std::string::npos)
+				{
+					words.push_back(word.substr(0, e));
+					words.push_back(word.substr(e + 1));
+				}
+			std::vector<D3D_SHADER_MACRO> macros;
+			for (size_t i = 0; i < words.size(); i += 2)
+				macros.push_back({ words[i].c_str(), words[i + 1].c_str() });
+			macros.push_back({ nullptr, nullptr });
+			ComPtr<ID3DBlob> blob, errors;
+			const char *source = variantSources[at].c_str();
+			if (FAILED(compile(source, strlen(source), nullptr, macros.data(), includes, function.c_str(), profile.c_str(), 0, 0, &blob.get(), &errors.get())))
+				continue;
+			if (profile[0] == 'p')
+			{
+				ComPtr<ID3D11PixelShader> x;
+				if (SUCCEEDED(device->CreatePixelShader(blob->GetBufferPointer(), blob->GetBufferSize(), nullptr, &x.get())))
+					pixel.push_back(x);
+			}
+			else if (profile[0] == 'v')
+			{
+				ComPtr<ID3D11VertexShader> x;
+				if (SUCCEEDED(device->CreateVertexShader(blob->GetBufferPointer(), blob->GetBufferSize(), nullptr, &x.get())))
+					vertex.push_back(x);
+			}
+		}
+		NOTICE_LOG(RENDERER, "%d shaders handed over ahead of time", (int)(pixel.size() + vertex.size()));
+		if (!enabled)
+			return;
+	}
 	if (jobs.empty())
 		return;
 	std::atomic<size_t> next{0};

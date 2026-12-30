@@ -23,3 +23,7 @@ __pycache__/
 /program/data/dc/*
 !/program/data/dc/shaders_*.txt
 !/program/hardware/**/*.dat
+!/program/data/dc/shaders_made.bin
+!/program/data/intro.wav
+!/program/data/Roboto-Medium.ttf
+/program/out/

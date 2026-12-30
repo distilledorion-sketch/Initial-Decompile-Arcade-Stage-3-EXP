@@ -18,7 +18,11 @@
 */
 #include "dx11_texture.h"
 #include "dx11context.h"
+#ifdef _WIN32
 #include <versionhelpers.h>
+#else
+static bool IsWindows8OrGreater() { return true; }
+#endif
 
 void DX11Texture::UploadToGPU(int width, int height, const u8* temp_tex_buffer, bool mipmapped, bool mipmapsIncluded)
 {

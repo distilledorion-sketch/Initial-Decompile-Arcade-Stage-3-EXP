@@ -1,6 +1,9 @@
 #pragma once
 // Everything the F1 menu can change, kept as plain lines "name value" in save/settings.txt. One file for all three games.
 #include <windows.h>
+#ifndef _WIN32
+#include "win.h"
+#endif
 #include <string>
 #include <map>
 #include <fstream>
@@ -15,10 +18,14 @@ inline std::string padName(int c){static const char*n[]={"D-pad up","D-pad down"
 inline std::string keyName(int k){
   if(k<=0)return"-";switch(k){case VK_LEFT:return"Left arrow";case VK_RIGHT:return"Right arrow";case VK_UP:return"Up arrow";case VK_DOWN:return"Down arrow";case VK_RETURN:return"Enter";case VK_SPACE:return"Space";case VK_BACK:return"Backspace";case VK_SHIFT:return"Shift";case VK_CONTROL:return"Ctrl";case VK_MENU:return"Alt";case VK_TAB:return"Tab";case VK_INSERT:return"Insert";case VK_HOME:return"Home";case VK_END:return"End";case VK_PRIOR:return"Page up";case VK_NEXT:return"Page down";}
   if((k>='0'&&k<='9')||(k>='A'&&k<='Z'))return std::string(1,(char)k);if(k>=VK_NUMPAD0&&k<=VK_NUMPAD9)return"Num "+std::to_string(k-VK_NUMPAD0);if(k>=VK_F1&&k<=VK_F24)return"F"+std::to_string(k-VK_F1+1);
+#ifndef _WIN32
+  return idasKeyName(k);}
+#else
   char t[64]{};UINT s=MapVirtualKeyA(k,MAPVK_VK_TO_VSC);if(s&&GetKeyNameTextA(s<<16,t,sizeof t))return t;return"Key "+std::to_string(k);}
+#endif
 class Settings{
   std::string file;std::map<std::string,int>v;
-  static std::map<std::string,int>usual(){std::map<std::string,int>u={{"fullscreen",1},{"resolution",0},{"transparency",2},{"filtering",1},{"sharp",0},{"shape",0},{"fps",0},{"rate",0},{"volume",100},{"quiet",0},{"pause",0},{"freeplay",0},{"skip",0},{"upscale",1},{"packs",0},{"savetex",0},{"view",0},{"fov",100},{"smooth",1},{"vsync",0},{"menupause",1},{"deadzone",12},{"turn",5},{"force",100},{"reverse",0}};
+  static std::map<std::string,int>usual(){std::map<std::string,int>u={{"fullscreen",1},{"resolution",0},{"transparency",2},{"filtering",1},{"sharp",0},{"shape",0},{"fps",0},{"rate",0},{"volume",100},{"quiet",0},{"pause",0},{"freeplay",0},{"skip",0},{"intro",1},{"upscale",1},{"packs",0},{"savetex",0},{"view",0},{"fov",100},{"smooth",1},{"vsync",0},{"menupause",1},{"deadzone",12},{"turn",5},{"force",100},{"reverse",0}};
     for(auto&a:actions()){u[std::string("key_")+a.name]=a.key;u[std::string("pad_")+a.name]=a.pad;}return u;}
 public:
   Settings():v(usual()){}

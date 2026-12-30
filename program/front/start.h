@@ -150,5 +150,5 @@ static void tryCoins(Cpu&c){
       r[turn]=c.r[0];for(u32 i=0;i<0x180;i++)out[turn].push_back(rd32(S+4*i));}
     bool same=true;if(t.n!=8&&r[0]!=r[1])same=false,where[0xffff]++;for(u32 i=0;i<0x180;i++)if(out[0][i]!=out[1][i])same=false,where[4*i]++;if(!same&&!bad++){fprintf(stderr,"");FILE*f=fopen(getenv("IDAS_TRYCOINS"),"a");fprintf(f,"%d case %d result %x %x buttons %x mode %d service %d most %u players %u ind %u free %u bonus %u price %u:",t.n,k,r[0],r[1],buttons,mode,in[(R-S)/4+20],a.most,a.players,a.individual,a.free,a.bonus,a.price);for(u32 i=0;i<0x180;i++)if(out[0][i]!=out[1][i])fprintf(f," %x was %x original %x mine %x;",4*i,in[i],out[0][i],out[1][i]);fprintf(f,"\n");fclose(f);}}
     FILE*f=fopen(getenv("IDAS_TRYCOINS"),"a");fprintf(f,"routine %d: %d of %d differ;",t.n,bad,n);for(auto&w:where)fprintf(f," %x:%d",w.first,w.second);fprintf(f,"\n");fclose(f);}
-  ExitProcess(0);}
+  exit(0);}
 }
