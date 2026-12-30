@@ -107,8 +107,9 @@ static void openMenu(){if(menu.shown)return;{IdasHold h;menu.prepare(dev.Get(),c
 // What the settings mean for the board
 static int lines=9999,linesFor;  // how finely the card can draw in time, found out while playing. The setting is the most
 static int wanted(){int h=conf["resolution"];if(h>0)return h;RECT r{0,0,0,720};if(win)GetClientRect(win,&r);for(int l:{480,720,960,1080,1440,1920})if(l>=r.bottom)return l;return 2160;}  // 0: as many as the window has
+static bool softCard; // Linux without a graphics card: Mesa's software driver draws roads and cars black in the two faster transparency modes
 static void toBoard(){
-  int h=wanted();if(linesFor!=h||!conf["smooth"]){linesFor=h;lines=9999;}h=std::min(h,lines);options["reicast_internal_resolution"]=std::to_string(h*4/3)+"x"+std::to_string(h);int t=conf["transparency"];options["reicast_alpha_sorting"]=t==2?"per-pixel (accurate)":t==1?"per-triangle (normal)":"per-strip (fast, least accurate)";
+  int h=wanted();if(linesFor!=h||!conf["smooth"]){linesFor=h;lines=9999;}h=std::min(h,lines);options["reicast_internal_resolution"]=std::to_string(h*4/3)+"x"+std::to_string(h);int t=softCard?2:conf["transparency"];options["reicast_alpha_sorting"]=t==2?"per-pixel (accurate)":t==1?"per-triangle (normal)":"per-strip (fast, least accurate)";
   options["reicast_anisotropic_filtering"]=std::to_string(conf["filtering"]);options["reicast_widescreen_hack"]=conf["shape"]==1||conf["shape"]==3?"enabled":"disabled";config::SuperWidescreen.override(conf["shape"]==3);idasView=conf["view"];idasFov=conf["fov"];idasWideView=conf["shape"]==1||conf["shape"]==3;
   options["reicast_texupscale"]=std::to_string(conf["upscale"]);options["reicast_texupscale_max_filtered_texture_size"]="1024";if(conf["packs"]||conf["savetex"]){std::error_code e;for(auto&n:{idasTextureName,"saved/"+idasTextureName})if(!idasTextureName.empty())std::filesystem::create_directories(std::filesystem::u8path(idasTextures+"/"+n),e);}
   options["reicast_custom_textures"]=conf["packs"]?"enabled":"disabled";options["reicast_dump_textures"]=conf["savetex"]?"enabled":"disabled";
@@ -159,7 +160,11 @@ static void makeWindow(const char* title,bool show){
     "No graphics card with Vulkan 1.3 was found. A newer graphics driver may help."
 #endif
     );
-  ComPtr<IDXGIDevice1> g;dev.As(&g);g->SetMaximumFrameLatency(1);ComPtr<IDXGIAdapter> a;g->GetAdapter(&a);ComPtr<IDXGIFactory2> f;a->GetParent(IID_PPV_ARGS(&f));
+  ComPtr<IDXGIDevice1> g;dev.As(&g);g->SetMaximumFrameLatency(1);ComPtr<IDXGIAdapter> a;g->GetAdapter(&a);
+#ifndef _WIN32
+  {DXGI_ADAPTER_DESC d{};if(SUCCEEDED(a->GetDesc(&d))&&(d.VendorId==0x10005||std::wstring(d.Description).find(L"llvmpipe")!=std::wstring::npos)){softCard=true;if(useConf)toBoard();}}
+#endif
+ComPtr<IDXGIFactory2> f;a->GetParent(IID_PPV_ARGS(&f));
   ComPtr<IDXGIFactory5> f5;BOOL t=FALSE;if(SUCCEEDED(f.As(&f5)))f5->CheckFeatureSupport(DXGI_FEATURE_PRESENT_ALLOW_TEARING,&t,sizeof t);tearing=t;
   DXGI_SWAP_CHAIN_DESC1 d{};d.Format=DXGI_FORMAT_B8G8R8A8_UNORM;d.SampleDesc.Count=1;d.BufferUsage=DXGI_USAGE_RENDER_TARGET_OUTPUT;d.BufferCount=3;d.SwapEffect=DXGI_SWAP_EFFECT_FLIP_DISCARD;d.Flags=chainFlags=(tearing?DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING:0)
 #ifdef _WIN32
@@ -375,7 +380,7 @@ int WINAPI WinMain(HINSTANCE,HINSTANCE,LPSTR,int){
   if(useConf&&(conf["skip"]||mode||idasDevMenu))hurryTo=(game=="initdv3e"?1930:1720)-less;if(mode==1){pressTest=1400-less;hurryTo=1520-less;}
   if(setUp){hurryTo=1900-less;}
   double worst=0,sum=0;int late=0;say("");if(visible&&!painter.running())painter.start();
-  if(const char*test=getenv("IDAS_INTRO");test&&strcmp(test,"play")){IdasHold h;if(intro.begin(dataDir+"/intro.wav"))for(int k:{130,165,174,177,187,196,215,242,250,272,300,362,380,410,430,455}){intro.fixed=k;saveLook(std::string(test)+"/intro_"+std::to_string(k)+".bmp");}intro.end();intro.fixed=0;}
+  if(const char*test=getenv("IDAS_INTRO");test&&strcmp(test,"play")){IdasHold h;if(intro.begin(dataDir+"/intro.wav"))for(int k:{130,177,196,245,262,300,319,326,334,345,357,363,370,382,392,430,447,470}){intro.fixed=k;saveLook(std::string(test)+"/intro_"+std::to_string(k)+".bmp");}intro.end();intro.fixed=0;}
   else if(visible&&!fast&&linked.empty()&&(test||(conf["intro"]&&!mode&&!idasDevMenu&&useConf&&script.empty()&&!frames))){ // the logo of the start-up program
     bool shown;{IdasHold h;shown=intro.begin(dataDir+"/intro.wav");}
     if(shown){std::vector<int>was=ctl.pressed();bool start=true;const char*how="";const double from=seconds();const int dry=sound.gaps();

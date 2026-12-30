@@ -103,7 +103,7 @@ The games run at 59.79 steps a second, as on the board. Every setting for the pi
 ## Not tried yet
 
 - A steering wheel and a pad of real hardware
-- The Linux version with a graphics card: it was tested in Ubuntu 24.04 with a software driver, which draws the transparency settings "Per Triangle" and "Fastest" wrong; the default is right
+- The Linux version with a graphics card: it was tested in Ubuntu 24.04 with a software driver, where the transparency is always "Exact"
 - A Steam match between two accounts, two separate PCs on one network, and Windows and Linux finding each other by search
 
 ## Licence
